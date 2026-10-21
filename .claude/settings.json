@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "godot@awesome-gamedev-agent-skills": true,
+    "gamedev@awesome-gamedev-agent-skills": true
+  }
+}
