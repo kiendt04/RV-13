@@ -5,3 +5,13 @@
 # .NET build
 bin/
 obj/
+
+# Editor / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
