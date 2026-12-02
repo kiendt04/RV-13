@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://tlux5htx84ly"]
+
+[ext_resource type="Script" uid="uid://ccxl1wd3a2mj2" path="res://scripts/main/Main.cs" id="1_0e48y"]
+
+[node name="Scene1" type="Node2D" unique_id=313353212]
+position = Vector2(581, 324)
+script = ExtResource("1_0e48y")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=10014404]
+position = Vector2(-337, -104)
+
+[node name="MenuBtn" type="MenuButton" parent="." unique_id=760552077]
+offset_left = -478.0
+offset_top = -226.0
+offset_right = -107.0
+offset_bottom = -175.0
+
+[node name="btlPlay" type="Button" parent="MenuBtn" unique_id=1518772180]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 7.0
+offset_right = 60.0
+offset_bottom = 38.0
+text = "Play"
+
+[node name="bltQuit" type="Button" parent="MenuBtn" unique_id=1094497617]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.48000002
+anchor_bottom = -0.48000002
+offset_left = 87.0
+offset_top = 33.480003
+offset_right = 129.0
+offset_bottom = 64.48
+text = "Quit"
+
+[connection signal="pressed" from="MenuBtn/bltQuit" to="." method="_on_blt_quit_pressed"]
