@@ -1,0 +1,143 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/TouchControls.cs" id="1_tc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dodge"]
+bg_color = Color(0.12, 0.36, 0.48, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.88, 0.98, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_attack"]
+bg_color = Color(0.55, 0.18, 0.16, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.52, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_tc")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DPad" type="Control" parent="Root"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -106.0
+offset_right = 114.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnUp" type="Button" parent="Root/DPad"]
+offset_left = 34.0
+offset_right = 66.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "▲"
+
+[node name="BtnDown" type="Button" parent="Root/DPad"]
+offset_left = 34.0
+offset_top = 64.0
+offset_right = 66.0
+offset_bottom = 94.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "▼"
+
+[node name="BtnLeft" type="Button" parent="Root/DPad"]
+offset_top = 32.0
+offset_right = 32.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "◀"
+
+[node name="BtnRight" type="Button" parent="Root/DPad"]
+offset_left = 68.0
+offset_top = 32.0
+offset_right = 100.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "▶"
+
+[node name="ExploreGroup" type="Control" parent="Root"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -62.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnInteract" type="Button" parent="Root/ExploreGroup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "TƯƠNG TÁC
+[ E ]"
+
+[node name="CombatGroup" type="Control" parent="Root"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -64.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnDodge" type="Button" parent="Root/CombatGroup"]
+offset_right = 54.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_dodge")
+text = "NÉ
+(Shift)"
+
+[node name="BtnAttack" type="Button" parent="Root/CombatGroup"]
+offset_left = 62.0
+offset_right = 120.0
+offset_bottom = 50.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_attack")
+text = "ĐÁNH
+( J )"

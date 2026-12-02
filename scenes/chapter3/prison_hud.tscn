@@ -1,0 +1,278 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter3/PrisonHud.cs" id="1_phud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.055, 0.075, 0.105, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.48, 0.62, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quest"]
+bg_color = Color(0.065, 0.09, 0.125, 0.94)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.8, 0.32, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PrisonHud" type="CanvasLayer"]
+layer = 25
+script = ExtResource("1_phud")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 582.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="TopBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="TimeAreaLabel" type="Label" parent="TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ngày 1 • SÁNG | 1. Xà lim"
+
+[node name="StatsLabel" type="Label" parent="TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+text = "Thể lực: 1   |   Mưu trí: 1   |   Ảnh hưởng: 0   |   Ngầm: 0"
+
+[node name="QuestBox" type="PanelContainer" parent="."]
+offset_left = 6.0
+offset_top = 44.0
+offset_right = 336.0
+offset_bottom = 96.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_quest")
+
+[node name="Margin" type="MarginContainer" parent="QuestBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="QuestBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="QuestBox/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="QuestTitle" type="Label" parent="QuestBox/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.86, 0.38, 1)
+theme_override_font_sizes/font_size = 9
+text = "MỤC TIÊU 1/4: Mở Sân tập & Xưởng giặt"
+
+[node name="BtnGoals" type="Button" parent="QuestBox/Margin/VBox/HeaderRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 8
+text = "Đổi mục tiêu"
+
+[node name="QuestStep" type="Label" parent="QuestBox/Margin/VBox"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+text = "▶ Hướng dẫn bước tiếp theo..."
+autowrap_mode = 3
+
+[node name="MiniMapPanel" type="PanelContainer" parent="."]
+offset_left = 514.0
+offset_top = 46.0
+offset_right = 634.0
+offset_bottom = 124.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MiniMapCanvas" type="Control" parent="MiniMapPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MiniMapHint" type="Label" parent="MiniMapPanel"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.7, 0.82, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "Bấm mở Bản đồ 7 khu"
+horizontal_alignment = 1
+
+[node name="BtnOpenMiniMap" type="Button" parent="MiniMapPanel"]
+layout_mode = 2
+focus_mode = 0
+flat = true
+
+[node name="BtnBagBottom" type="Button" parent="."]
+offset_left = 472.0
+offset_top = 300.0
+offset_right = 536.0
+offset_bottom = 346.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 9
+text = "Kho đồ
+(0)"
+
+[node name="CraftPanel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 46.0
+offset_top = 52.0
+offset_right = 594.0
+offset_bottom = 318.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="CraftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="CraftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="CraftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "KHO ĐỒ & CHẾ TẠO DỤNG CỤ VƯỢT NGỤC"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="CraftPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="LeftInv" type="VBoxContainer" parent="CraftPanel/Margin/VBox/Columns"]
+custom_minimum_size = Vector2(204, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="CraftPanel/Margin/VBox/Columns/LeftInv"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 9
+text = "TÚI ĐỒ HIỆN CÓ"
+horizontal_alignment = 1
+
+[node name="EmptyInvLabel" type="Label" parent="CraftPanel/Margin/VBox/Columns/LeftInv"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.66, 0.72, 1)
+theme_override_font_sizes/font_size = 9
+text = "(Túi đồ đang trống)"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="CraftPanel/Margin/VBox/Columns/LeftInv"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryGrid" type="GridContainer" parent="CraftPanel/Margin/VBox/Columns/LeftInv/Scroll"]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="ItemDetailLabel" type="Label" parent="CraftPanel/Margin/VBox/Columns/LeftInv"]
+custom_minimum_size = Vector2(196, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 8
+text = "Bấm vào món đồ để xem."
+autowrap_mode = 3
+
+[node name="RightCraft" type="VBoxContainer" parent="CraftPanel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="CraftPanel/Margin/VBox/Columns/RightCraft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 9
+text = "CHẾ TẠO (Xanh = Đủ • Đỏ = Thiếu)"
+horizontal_alignment = 1
+
+[node name="RecipeList" type="VBoxContainer" parent="CraftPanel/Margin/VBox/Columns/RightCraft"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="CraftStatusLabel" type="Label" parent="CraftPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.95, 0.55, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Footer" type="CenterContainer" parent="CraftPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="BtnCloseCraft" type="Button" parent="CraftPanel/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(100, 22)
+layout_mode = 2
+focus_mode = 0
+text = "Đóng"
+
+[node name="GoalsPanel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 86.0
+offset_top = 64.0
+offset_right = 554.0
+offset_bottom = 296.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="GoalsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="GoalsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="GoalsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "CHỌN MỤC TIÊU ĐỂ CHỈ ĐƯỜNG"
+horizontal_alignment = 1
+
+[node name="GoalsList" type="VBoxContainer" parent="GoalsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="BtnCloseGoals" type="Button" parent="GoalsPanel/Margin/VBox"]
+custom_minimum_size = Vector2(100, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Đóng"

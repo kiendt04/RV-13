@@ -1,0 +1,274 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter2/TacticalCombatArena.cs" id="1_tca"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="2_tc"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_prison_cell.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bao_sheet.png" id="4_bao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_prison.png" id="5_long"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dai_sheet.png" id="6_dai"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_cell_bunk.png" id="7_bunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_wood_table.png" id="8_table"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(640, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(28, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs"]
+size = Vector2(68, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(18, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(28, 30)
+
+[node name="Chapter2CellFight" type="Node2D"]
+script = ExtResource("1_tca")
+IsTutorial = false
+EnemyDisplayName = "ĐẠI (Bạn cùng phòng)"
+EnemyMaxHp = 100
+EnemyChaseSpeed = 62.0
+TelegraphDuration = 0.65
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArenaDim" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.09, 0.2)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 86)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 348)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(14, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(626, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="ObstacleBunk" type="StaticBody2D" parent="."]
+position = Vector2(240, 164)
+
+[node name="Visual" type="Sprite2D" parent="ObstacleBunk"]
+texture_filter = 1
+texture = ExtResource("7_bunk")
+
+[node name="Label" type="Label" parent="ObstacleBunk"]
+offset_left = -36.0
+offset_top = 18.0
+offset_right = 36.0
+offset_bottom = 32.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Giường sắt"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleBunk"]
+shape = SubResource("RectangleShape2D_obs")
+
+[node name="ObstacleTable" type="StaticBody2D" parent="."]
+position = Vector2(400, 248)
+
+[node name="Visual" type="Sprite2D" parent="ObstacleTable"]
+texture_filter = 1
+texture = ExtResource("8_table")
+
+[node name="Label" type="Label" parent="ObstacleTable"]
+offset_left = -36.0
+offset_top = 18.0
+offset_right = 36.0
+offset_bottom = 32.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Bàn gỗ"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleTable"]
+shape = SubResource("RectangleShape2D_obs")
+
+[node name="BaoObserver" type="Node2D" parent="."]
+visible = false
+position = Vector2(80, 148)
+
+[node name="Body" type="Sprite2D" parent="BaoObserver"]
+texture_filter = 1
+position = Vector2(0, -21)
+texture = ExtResource("4_bao")
+hframes = 3
+vframes = 4
+frame = 1
+
+[node name="Label" type="Label" parent="BaoObserver"]
+offset_left = -28.0
+offset_top = -54.0
+offset_right = 28.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 8
+text = "Ông Bảo"
+horizontal_alignment = 1
+
+[node name="ChargeLine" type="Line2D" parent="."]
+visible = false
+width = 3.0
+default_color = Color(1, 0.25, 0.2, 0.78)
+
+[node name="PlayerFighter" type="CharacterBody2D" parent="."]
+position = Vector2(180, 200)
+
+[node name="Body" type="Sprite2D" parent="PlayerFighter"]
+texture_filter = 1
+position = Vector2(0, -21)
+texture = ExtResource("5_long")
+hframes = 3
+vframes = 4
+frame = 10
+
+[node name="Label" type="Label" parent="PlayerFighter"]
+offset_left = -20.0
+offset_top = -54.0
+offset_right = 20.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 8
+text = "Long"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerFighter"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_player")
+
+[node name="EnemyFighter" type="CharacterBody2D" parent="."]
+position = Vector2(460, 200)
+
+[node name="Body" type="Sprite2D" parent="EnemyFighter"]
+texture_filter = 1
+position = Vector2(0, -21)
+texture = ExtResource("6_dai")
+hframes = 4
+vframes = 1
+frame = 2
+
+[node name="Label" type="Label" parent="EnemyFighter"]
+offset_left = -36.0
+offset_top = -54.0
+offset_right = 36.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 8
+text = "ĐẠI (35t)"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyFighter"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopBar" type="Control" parent="HudLayer"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="LongNameLabel" type="Label" parent="HudLayer/TopBar"]
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 140.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 9
+text = "LONG (60kg)"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="HudLayer/TopBar"]
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 196.0
+offset_bottom = 34.0
+value = 100.0
+show_percentage = false
+
+[node name="EnemyNameLabel" type="Label" parent="HudLayer/TopBar"]
+offset_left = 400.0
+offset_top = 6.0
+offset_right = 576.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 9
+text = "ĐẠI"
+horizontal_alignment = 2
+
+[node name="EnemyHpBar" type="ProgressBar" parent="HudLayer/TopBar"]
+offset_left = 400.0
+offset_top = 20.0
+offset_right = 576.0
+offset_bottom = 34.0
+value = 100.0
+show_percentage = false
+
+[node name="TacticLabel" type="Label" parent="HudLayer"]
+offset_left = 16.0
+offset_top = 42.0
+offset_right = 624.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.98, 0.9, 0.52, 1)
+theme_override_font_sizes/font_size = 10
+text = "PHÒNG GIAM — ĐÁNH BẠI ĐẠI ĐỂ LẤY LẠI NHẪN!"
+horizontal_alignment = 1
+
+[node name="FloatingFeedback" type="Label" parent="HudLayer"]
+visible = false
+offset_left = 120.0
+offset_top = 74.0
+offset_right = 520.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="DefeatPanel" type="PanelContainer" parent="HudLayer"]
+visible = false
+offset_left = 200.0
+offset_top = 130.0
+offset_right = 440.0
+offset_bottom = 230.0
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/DefeatPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HudLayer/DefeatPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HudLayer/DefeatPanel/Margin/VBox"]
+layout_mode = 2
+text = "Bạn đã gục!"
+horizontal_alignment = 1
+
+[node name="BtnRetry" type="Button" parent="HudLayer/DefeatPanel/Margin/VBox"]
+layout_mode = 2
+text = "Thử lại trận đấu"
+
+[node name="TouchControls" parent="." instance=ExtResource("2_tc")]
+ShowCombatButtons = true

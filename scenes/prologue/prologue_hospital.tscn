@@ -1,0 +1,480 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/prologue/PrologueHospital.cs" id="1_ph"]
+[ext_resource type="Script" path="res://scripts/systems/Interactable.cs" id="2_int"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_hospital_2210.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_lying_vertical.png" id="4_longbed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/doctor.png" id="5_doc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/investigator.png" id="6_inv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="7_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/long.png" id="8_long_avt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_lab_2210.png" id="9_lab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_lab.png" id="10_long_lab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuff"]
+size = Vector2(34, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_holo"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_win"]
+size = Vector2(202, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cctv_long"]
+atlas = ExtResource("10_long_lab")
+region = Rect2(32, 144, 32, 48)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_proj"]
+bg_color = Color(0.0392157, 0.105882, 0.168627, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.82, 0.96, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PrologueHospital" type="Node2D"]
+script = ExtResource("1_ph")
+
+[node name="RoomVisuals" type="Node2D" parent="."]
+
+[node name="Bg" type="TextureRect" parent="RoomVisuals"]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoomModulate" type="CanvasModulate" parent="RoomVisuals"]
+color = Color(0.92, 0.95, 1.0, 1)
+
+[node name="HoloGlow" type="PointLight2D" parent="RoomVisuals"]
+position = Vector2(218, 84)
+color = Color(0.28, 0.85, 1.0, 1)
+energy = 0.65
+texture = ExtResource("7_glow")
+texture_scale = 1.9
+
+[node name="WindowGlow" type="PointLight2D" parent="RoomVisuals"]
+position = Vector2(483, 76)
+color = Color(0.55, 0.75, 1.0, 1)
+energy = 0.42
+texture = ExtResource("7_glow")
+texture_scale = 2.6
+
+[node name="Window" type="Control" parent="RoomVisuals"]
+clip_children = 2
+offset_left = 382.0
+offset_top = 22.0
+offset_right = 584.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="FlyingCar1" type="ColorRect" parent="RoomVisuals/Window"]
+offset_left = 24.0
+offset_top = 34.0
+offset_right = 34.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.55, 0.85, 0.98, 0.92)
+
+[node name="FlyingCar2" type="ColorRect" parent="RoomVisuals/Window"]
+offset_left = 148.0
+offset_top = 56.0
+offset_right = 156.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.95, 0.72, 0.45, 0.92)
+
+[node name="WindowLabel" type="Label" parent="RoomVisuals"]
+offset_left = 382.0
+offset_top = 132.0
+offset_right = 584.0
+offset_bottom = 146.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Cửa sổ (Hà Nội 2210)"
+horizontal_alignment = 1
+
+[node name="HospitalBed" type="Node2D" parent="RoomVisuals"]
+position = Vector2(220, 198)
+
+[node name="LongPatientSprite" type="Sprite2D" parent="RoomVisuals/HospitalBed"]
+texture_filter = 1
+scale = Vector2(1.75, 1.85)
+texture = ExtResource("4_longbed")
+
+[node name="BedLabel" type="Label" parent="RoomVisuals/HospitalBed"]
+offset_left = -45.0
+offset_top = 78.0
+offset_right = 45.0
+offset_bottom = 92.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Long (Bị còng)"
+horizontal_alignment = 1
+
+[node name="HologramMonitor" type="Node2D" parent="RoomVisuals"]
+position = Vector2(218, 66)
+
+[node name="AlertText" type="Label" parent="RoomVisuals/HologramMonitor"]
+offset_left = -56.0
+offset_top = -12.0
+offset_right = 56.0
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "GIÁM SÁT ĐẶC BIỆT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BedsideTable" type="Node2D" parent="RoomVisuals"]
+position = Vector2(304, 144)
+
+[node name="TableLabel" type="Label" parent="RoomVisuals/BedsideTable"]
+offset_left = -38.0
+offset_top = 24.0
+offset_right = 38.0
+offset_bottom = 38.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Khung ảnh"
+horizontal_alignment = 1
+
+[node name="MiniProjector" type="Node2D" parent="RoomVisuals"]
+position = Vector2(138, 214)
+
+[node name="Beam" type="ColorRect" parent="RoomVisuals/MiniProjector"]
+visible = false
+offset_left = 4.0
+offset_top = -36.0
+offset_right = 18.0
+mouse_filter = 2
+color = Color(0.32, 0.85, 0.98, 0.35)
+
+[node name="DoctorNPC" type="Node2D" parent="RoomVisuals"]
+position = Vector2(162, 210)
+
+[node name="Sprite" type="Sprite2D" parent="RoomVisuals/DoctorNPC"]
+texture_filter = 1
+texture = ExtResource("5_doc")
+
+[node name="DocLabel" type="Label" parent="RoomVisuals/DoctorNPC"]
+offset_left = -28.0
+offset_top = -36.0
+offset_right = 28.0
+offset_bottom = -24.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Bác sĩ"
+horizontal_alignment = 1
+
+[node name="InvestigatorNPC" type="Node2D" parent="RoomVisuals"]
+position = Vector2(120, 224)
+
+[node name="Sprite" type="Sprite2D" parent="RoomVisuals/InvestigatorNPC"]
+texture_filter = 1
+texture = ExtResource("6_inv")
+
+[node name="InvLabel" type="Label" parent="RoomVisuals/InvestigatorNPC"]
+offset_left = -34.0
+offset_top = -36.0
+offset_right = 34.0
+offset_bottom = -24.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Điều tra viên"
+horizontal_alignment = 1
+
+[node name="SpotHandcuff" type="Area2D" parent="."]
+position = Vector2(246, 206)
+script = ExtResource("2_int")
+InteractId = "handcuff"
+PromptText = "Còng tay"
+ClickableHotspot = true
+
+[node name="Highlight" type="ColorRect" parent="SpotHandcuff"]
+visible = false
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 16.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.35, 0.32)
+
+[node name="Badge" type="Label" parent="SpotHandcuff"]
+offset_left = -36.0
+offset_top = -24.0
+offset_right = 36.0
+offset_bottom = -10.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "? Bấm xem"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotHandcuff"]
+shape = SubResource("RectangleShape2D_cuff")
+
+[node name="SpotHologram" type="Area2D" parent="."]
+position = Vector2(218, 84)
+script = ExtResource("2_int")
+InteractId = "hologram"
+PromptText = "Hologram"
+ClickableHotspot = true
+
+[node name="Highlight" type="ColorRect" parent="SpotHologram"]
+visible = false
+offset_left = -40.0
+offset_top = -24.0
+offset_right = 40.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.35, 0.25)
+
+[node name="Badge" type="Label" parent="SpotHologram"]
+offset_left = -36.0
+offset_top = -38.0
+offset_right = 36.0
+offset_bottom = -24.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "? Bấm xem"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotHologram"]
+shape = SubResource("RectangleShape2D_holo")
+
+[node name="SpotWindow" type="Area2D" parent="."]
+position = Vector2(483, 75)
+script = ExtResource("2_int")
+InteractId = "window"
+PromptText = "Cửa sổ"
+ClickableHotspot = true
+
+[node name="Highlight" type="ColorRect" parent="SpotWindow"]
+visible = false
+offset_left = -101.0
+offset_top = -53.0
+offset_right = 101.0
+offset_bottom = 53.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.35, 0.22)
+
+[node name="Badge" type="Label" parent="SpotWindow"]
+offset_left = -36.0
+offset_top = -48.0
+offset_right = 36.0
+offset_bottom = -34.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "? Bấm xem"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotWindow"]
+shape = SubResource("RectangleShape2D_win")
+
+[node name="SpotPhoto" type="Area2D" parent="."]
+position = Vector2(304, 144)
+script = ExtResource("2_int")
+InteractId = "photo"
+PromptText = "Khung ảnh"
+ClickableHotspot = true
+
+[node name="Highlight" type="ColorRect" parent="SpotPhoto"]
+visible = false
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.35, 0.32)
+
+[node name="Badge" type="Label" parent="SpotPhoto"]
+offset_left = -36.0
+offset_top = -28.0
+offset_right = 36.0
+offset_bottom = -14.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "? Bấm xem"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotPhoto"]
+shape = SubResource("RectangleShape2D_cuff")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopHudBg" type="ColorRect" parent="HudLayer"]
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.03, 0.06, 0.1, 0.72)
+
+[node name="InstructionLabel" type="Label" parent="HudLayer"]
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 442.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "CẢNH 1 — PHÒNG BỆNH 2210"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnContinue" type="Button" parent="HudLayer"]
+visible = false
+offset_left = 446.0
+offset_top = 2.0
+offset_right = 578.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "Tiếp tục thẩm vấn →"
+
+[node name="ProjectorPanel" type="PanelContainer" parent="HudLayer"]
+visible = false
+offset_left = 175.0
+offset_top = 36.0
+offset_right = 465.0
+offset_bottom = 186.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_proj")
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/ProjectorPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Profile3DView" type="Control" parent="HudLayer/ProjectorPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="HudLayer/ProjectorPanel/Margin/Profile3DView"]
+offset_right = 266.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "[MÁY CHIẾU HOLOGRAM 3D — HỒ SƠ]"
+
+[node name="HoloBox" type="ColorRect" parent="HudLayer/ProjectorPanel/Margin/Profile3DView"]
+offset_left = 4.0
+offset_top = 24.0
+offset_right = 76.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.08, 0.34, 0.48, 0.72)
+
+[node name="Avatar" type="TextureRect" parent="HudLayer/ProjectorPanel/Margin/Profile3DView/HoloBox"]
+modulate = Color(0.74, 0.96, 1, 0.96)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = -4.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("8_long_avt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="Label" parent="HudLayer/ProjectorPanel/Margin/Profile3DView"]
+offset_left = 86.0
+offset_top = 24.0
+offset_right = 266.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.82, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Họ tên: ĐỖ HOÀNG LONG
+Tuổi: 30 | Quê: Hà Nội
+Chức vụ: Trưởng nhóm NTK-2706
+Tình trạng: NGHI PHẠM CHÍNH
+Mức độ giám sát: ĐẶC BIỆT"
+autowrap_mode = 3
+
+[node name="CctvView" type="Control" parent="HudLayer/ProjectorPanel/Margin"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FeedBg" type="TextureRect" parent="HudLayer/ProjectorPanel/Margin/CctvView"]
+modulate = Color(0.68, 0.88, 0.78, 1)
+texture_filter = 1
+clip_contents = true
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 126.0
+mouse_filter = 2
+texture = ExtResource("9_lab")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CctvLong" type="TextureRect" parent="HudLayer/ProjectorPanel/Margin/CctvView"]
+modulate = Color(0.85, 0.95, 0.9, 0.96)
+texture_filter = 1
+offset_left = 28.0
+offset_top = 56.0
+offset_right = 56.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cctv_long")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RedAlarmTint" type="ColorRect" parent="HudLayer/ProjectorPanel/Margin/CctvView"]
+offset_top = 20.0
+offset_right = 266.0
+offset_bottom = 126.0
+mouse_filter = 2
+color = Color(0.85, 0.1, 0.1, 0.18)
+
+[node name="RecLabel" type="Label" parent="HudLayer/ProjectorPanel/Margin/CctvView"]
+offset_right = 256.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 10
+text = "● REC 02:14:00 — LAB NTK-2706"
+
+[node name="LostBanner" type="ColorRect" parent="HudLayer/ProjectorPanel/Margin/CctvView"]
+visible = false
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 248.0
+offset_bottom = 94.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.07, 0.92)
+
+[node name="LostText" type="Label" parent="HudLayer/ProjectorPanel/Margin/CctvView/LostBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.42, 0.38, 1)
+theme_override_font_sizes/font_size = 10
+text = "⚠ MẤT TÍN HIỆU CAMERA
+47 GIÂY GHI HÌNH BỊ MẤT (02:14:00 → 02:14:47)"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

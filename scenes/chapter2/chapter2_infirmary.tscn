@@ -1,0 +1,127 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter2/Chapter2Infirmary.cs" id="1_c2i"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_infirmary_snow.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_lying_patient.png" id="3_longbed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bao_sheet.png" id="4_bao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="5_glow"]
+
+[node name="Chapter2Infirmary" type="Node2D"]
+script = ExtResource("1_c2i")
+
+[node name="RoomVisuals" type="Node2D" parent="."]
+
+[node name="Bg" type="TextureRect" parent="RoomVisuals"]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinterModulate" type="CanvasModulate" parent="RoomVisuals"]
+color = Color(0.86, 0.91, 0.98, 1)
+
+[node name="MoonlightGlow" type="PointLight2D" parent="RoomVisuals"]
+position = Vector2(485, 104)
+color = Color(0.68, 0.85, 1, 1)
+energy = 0.75
+texture = ExtResource("5_glow")
+texture_scale = 2.6
+
+[node name="Window" type="Control" parent="RoomVisuals"]
+clip_children = 2
+offset_left = 410.0
+offset_top = 56.0
+offset_right = 560.0
+offset_bottom = 152.0
+mouse_filter = 2
+
+[node name="SnowParticles" type="CPUParticles2D" parent="RoomVisuals/Window"]
+position = Vector2(75, -4)
+amount = 42
+lifetime = 2.6
+preprocess = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(72, 2)
+direction = Vector2(-0.2, 1)
+spread = 15.0
+gravity = Vector2(0, 12)
+initial_velocity_min = 24.0
+initial_velocity_max = 42.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color = Color(0.92, 0.96, 1, 0.9)
+
+[node name="WindowLabel" type="Label" parent="RoomVisuals"]
+offset_left = 410.0
+offset_top = 156.0
+offset_right = 560.0
+offset_bottom = 172.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Tuyết rơi ngoài cửa sổ"
+horizontal_alignment = 1
+
+[node name="PrisonBed" type="Node2D" parent="RoomVisuals"]
+position = Vector2(300, 214)
+
+[node name="LongPatientSprite" type="Sprite2D" parent="RoomVisuals/PrisonBed"]
+texture_filter = 1
+scale = Vector2(1.85, 1.85)
+texture = ExtResource("3_longbed")
+
+[node name="Label" type="Label" parent="RoomVisuals/PrisonBed"]
+offset_left = -50.0
+offset_top = 40.0
+offset_right = 50.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Long (Bị xích)"
+horizontal_alignment = 1
+
+[node name="BaoNPC" type="Node2D" parent="RoomVisuals"]
+position = Vector2(190, 218)
+
+[node name="Sprite" type="Sprite2D" parent="RoomVisuals/BaoNPC"]
+texture_filter = 1
+position = Vector2(0, -21)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_bao")
+hframes = 3
+vframes = 4
+frame = 10
+
+[node name="Tag" type="Label" parent="RoomVisuals/BaoNPC"]
+offset_left = -36.0
+offset_top = -62.0
+offset_right = 36.0
+offset_bottom = -48.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Ông Bảo (65t)"
+horizontal_alignment = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopHudBg" type="ColorRect" parent="HudLayer"]
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.05, 0.07, 0.1, 0.72)
+
+[node name="TitleLabel" type="Label" parent="HudLayer"]
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 560.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.86, 0.92, 0.98, 1)
+theme_override_font_sizes/font_size = 10
+text = "CHƯƠNG 2 — PHÒNG BỆNH NHÀ TÙ & TUYẾT RƠI • [Esc] Tạm dừng"
+vertical_alignment = 1

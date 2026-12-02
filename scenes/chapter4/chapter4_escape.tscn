@@ -1,0 +1,287 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter4/Chapter4Escape.cs" id="1_c4e"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_tc"]
+[ext_resource type="Script" path="res://scripts/systems/Interactable.cs" id="4_int"]
+[ext_resource type="PackedScene" path="res://scenes/chapter3/guard_patrol.tscn" id="5_gp"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_chapter4_escape.png" id="6_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/infected_sheet.png" id="7_inf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bao_sheet.png" id="8_bao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="9_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cover_crate.png" id="10_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/exit_gate_door.png" id="11_gate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1100, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cover"]
+size = Vector2(44, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spot"]
+size = Vector2(44, 40)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.06, 0.08, 0.11, 0.92)
+border_width_left = 2
+border_color = Color(0.95, 0.38, 0.32, 1)
+
+[node name="Chapter4Escape" type="Node2D"]
+script = ExtResource("1_c4e")
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_filter = 1
+offset_right = 1100.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("6_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmergencyGlow1" type="PointLight2D" parent="."]
+position = Vector2(280, 120)
+color = Color(1, 0.22, 0.2, 1)
+energy = 0.65
+texture = ExtResource("9_glow")
+texture_scale = 2.6
+
+[node name="EmergencyGlow2" type="PointLight2D" parent="."]
+position = Vector2(680, 120)
+color = Color(1, 0.22, 0.2, 1)
+energy = 0.65
+texture = ExtResource("9_glow")
+texture_scale = 2.6
+
+[node name="ExitGlow" type="PointLight2D" parent="."]
+position = Vector2(1025, 210)
+color = Color(0.32, 0.95, 0.55, 1)
+energy = 0.78
+texture = ExtResource("9_glow")
+texture_scale = 2.2
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(550, 48)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(550, 396)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(12, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1088, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Cover1" type="StaticBody2D" parent="."]
+position = Vector2(465, 200)
+
+[node name="Box" type="Sprite2D" parent="Cover1"]
+texture_filter = 1
+texture = ExtResource("10_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover1"]
+shape = SubResource("RectangleShape2D_cover")
+
+[node name="Cover2" type="StaticBody2D" parent="."]
+position = Vector2(685, 225)
+
+[node name="Box" type="Sprite2D" parent="Cover2"]
+texture_filter = 1
+texture = ExtResource("10_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover2"]
+shape = SubResource("RectangleShape2D_cover")
+
+[node name="Cover3" type="StaticBody2D" parent="."]
+position = Vector2(880, 185)
+
+[node name="Box" type="Sprite2D" parent="Cover3"]
+texture_filter = 1
+texture = ExtResource("10_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cover3"]
+shape = SubResource("RectangleShape2D_cover")
+
+[node name="SpotInfected" type="Area2D" parent="."]
+position = Vector2(275, 195)
+script = ExtResource("4_int")
+InteractId = "inspect_infected"
+PromptText = "[E] Kiểm tra nạn nhân"
+
+[node name="Body" type="Sprite2D" parent="SpotInfected"]
+modulate = Color(0.92, 0.78, 0.78, 1)
+texture_filter = 1
+position = Vector2(0, -4)
+rotation = 1.38
+texture = ExtResource("7_inf")
+hframes = 4
+vframes = 1
+
+[node name="Highlight" type="ColorRect" parent="SpotInfected"]
+visible = false
+offset_left = -18.0
+offset_top = -12.0
+offset_right = 18.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="SpotInfected"]
+offset_left = -52.0
+offset_top = 12.0
+offset_right = 52.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Nạn nhân nhiễm bệnh"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotInfected"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Infected1" parent="." groups=["ch4_infected"] instance=ExtResource("5_gp")]
+position = Vector2(400, 145)
+PatrolWaypoints = PackedVector2Array(0, 0, 140, 0, 140, 130, 0, 130)
+PatrolSpeed = 68.0
+CornerPauseSeconds = 0.25
+SweepRangeDeg = 35.0
+GuardLabel = "Nhiễm bệnh"
+
+[node name="Infected2" parent="." groups=["ch4_infected"] instance=ExtResource("5_gp")]
+position = Vector2(620, 275)
+PatrolWaypoints = PackedVector2Array(0, 0, 140, 0, 140, -125, 0, -125)
+PatrolSpeed = 72.0
+CornerPauseSeconds = 0.25
+SweepRangeDeg = 35.0
+GuardLabel = "Nhiễm bệnh"
+
+[node name="Infected3" parent="." groups=["ch4_infected"] instance=ExtResource("5_gp")]
+position = Vector2(825, 145)
+PatrolWaypoints = PackedVector2Array(0, 0, 115, 0, 115, 130, 0, 130)
+PatrolSpeed = 74.0
+CornerPauseSeconds = 0.2
+SweepRangeDeg = 40.0
+GuardLabel = "Nhiễm bệnh"
+
+[node name="BaoAtGate" type="Node2D" parent="."]
+position = Vector2(980, 175)
+
+[node name="Body" type="Sprite2D" parent="BaoAtGate"]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("8_bao")
+hframes = 3
+vframes = 4
+frame = 7
+
+[node name="Lbl" type="Label" parent="BaoAtGate"]
+offset_left = -28.0
+offset_top = -50.0
+offset_right = 28.0
+offset_bottom = -38.0
+theme_override_font_sizes/font_size = 8
+text = "Ông Bảo"
+horizontal_alignment = 1
+
+[node name="SpotExitGate" type="Area2D" parent="."]
+position = Vector2(1025, 225)
+script = ExtResource("4_int")
+InteractId = "exit_gate"
+PromptText = "[E] Thoát khỏi Trấn Thiên!"
+
+[node name="Gate" type="Sprite2D" parent="SpotExitGate"]
+texture_filter = 1
+texture = ExtResource("11_gate")
+
+[node name="Highlight" type="ColorRect" parent="SpotExitGate"]
+visible = false
+offset_left = -18.0
+offset_top = -26.0
+offset_right = 18.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="SpotExitGate"]
+offset_left = -45.0
+offset_top = 26.0
+offset_right = 45.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 8
+text = "Cổng thoát TT-01"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotExitGate"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(96, 220)
+
+[node name="WaypointMarker" type="Node2D" parent="."]
+visible = false
+z_index = 15
+
+[node name="Arrow" type="Label" parent="WaypointMarker"]
+offset_left = -40.0
+offset_top = -38.0
+offset_right = 40.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
+theme_override_font_sizes/font_size = 10
+text = "▼ ĐÂY"
+horizontal_alignment = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="TopPanel" type="PanelContainer" parent="HudLayer"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 580.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/TopPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="HudLayer/TopPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HpLabel" type="Label" parent="HudLayer/TopPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Sức khỏe: ♥♥♥ (3/3)"
+
+[node name="ObjectiveLabel" type="Label" parent="HudLayer/TopPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 10
+text = "▶ Bước 1: Kiểm tra nạn nhân nhiễm bệnh..."
+
+[node name="AlarmTint" type="ColorRect" parent="HudLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.92, 0.12, 0.12, 0.1)
+
+[node name="TouchControls" parent="." instance=ExtResource("3_tc")]
+ShowCombatButtons = false

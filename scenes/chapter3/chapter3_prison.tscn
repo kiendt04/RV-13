@@ -1,0 +1,964 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter3/Chapter3Prison.cs" id="1_c3p"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/chapter3/prison_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="4_tc"]
+[ext_resource type="Script" path="res://scripts/systems/Interactable.cs" id="5_int"]
+[ext_resource type="PackedScene" path="res://scenes/chapter3/guard_patrol.tscn" id="6_gp"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_prison_cell.png" id="7_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="8_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bao_sheet.png" id="9_bao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_book_table.png" id="10_p_book"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_wall_crack.png" id="11_p_crack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_prison_bed.png" id="12_p_bed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_iron_door.png" id="13_p_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_canteen_table.png" id="14_p_gang"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_workout_rack.png" id="15_p_work"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_yard_bench.png" id="16_p_yard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_washing_machine.png" id="17_p_wash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_secret_stash.png" id="18_p_stash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_med_cabinet.png" id="19_p_mcab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_med_table.png" id="20_p_mtab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_chem_locker.png" id="21_p_chem"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_blueprint_desk.png" id="22_p_map"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_steel_barrier.png" id="23_p_bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_security_terminal.png" id="24_p_sec"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_vent_duct.png" id="25_p_vent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_roof_hatch.png" id="26_p_hatch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(640, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spot"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(48, 36)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map"]
+bg_color = Color(0.055, 0.075, 0.105, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.48, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Chapter3Prison" type="Node2D"]
+script = ExtResource("1_c3p")
+
+[node name="Floor" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.11, 1)
+
+[node name="RoomBackground" type="TextureRect" parent="."]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("7_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoomGlow" type="PointLight2D" parent="."]
+position = Vector2(320, 180)
+color = Color(0.85, 0.78, 0.58, 1)
+energy = 0.45
+texture = ExtResource("8_glow")
+texture_scale = 3.8
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 54)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 384)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(12, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(628, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="AreaCell" type="Node2D" parent="Rooms"]
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaCell"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.14, 1)
+
+[node name="SpotBook" type="Area2D" parent="Rooms/AreaCell" groups=["ch3_interactable"]]
+position = Vector2(160, 185)
+script = ExtResource("5_int")
+InteractId = "cell_train_book"
+PromptText = "[E] Tập theo sách (+1 Thể lực)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCell/SpotBook"]
+texture_filter = 1
+texture = ExtResource("10_p_book")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCell/SpotBook"]
+visible = false
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCell/SpotBook"]
+offset_left = -45.0
+offset_top = 14.0
+offset_right = 45.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Sách luyện võ"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCell/SpotBook"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotWallCrack" type="Area2D" parent="Rooms/AreaCell" groups=["ch3_interactable"]]
+position = Vector2(320, 165)
+script = ExtResource("5_int")
+InteractId = "cell_loot_craft"
+PromptText = "[E] Cạy khóa & tìm đồ (+1 Ngầm)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCell/SpotWallCrack"]
+texture_filter = 1
+texture = ExtResource("11_p_crack")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCell/SpotWallCrack"]
+visible = false
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCell/SpotWallCrack"]
+offset_left = -50.0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Tìm đồ & Luyện ngầm"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCell/SpotWallCrack"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotBed" type="Area2D" parent="Rooms/AreaCell" groups=["ch3_interactable"]]
+position = Vector2(480, 185)
+script = ExtResource("5_int")
+InteractId = "cell_rest"
+PromptText = "[E] Nghỉ ngơi (Qua ca)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCell/SpotBed"]
+texture_filter = 1
+texture = ExtResource("12_p_bed")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCell/SpotBed"]
+visible = false
+offset_left = -20.0
+offset_top = -14.0
+offset_right = 20.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCell/SpotBed"]
+offset_left = -40.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Giường (Qua ca)"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCell/SpotBed"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaCell" groups=["ch3_interactable"]]
+position = Vector2(560, 260)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCell/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCell/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCell/Door"]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 8
+text = "Cửa ra khu khác"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCell/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaCanteen" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaCanteen"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.14, 0.14, 0.12, 1)
+
+[node name="SpotBao" type="Area2D" parent="Rooms/AreaCanteen" groups=["ch3_interactable"]]
+position = Vector2(185, 185)
+script = ExtResource("5_int")
+InteractId = "canteen_bao"
+PromptText = "[E] Nói chuyện Ông Bảo"
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/AreaCanteen/SpotBao"]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("9_bao")
+hframes = 3
+vframes = 4
+frame = 1
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCanteen/SpotBao"]
+visible = false
+offset_left = -14.0
+offset_top = -18.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCanteen/SpotBao"]
+offset_left = -40.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Ông Bảo"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCanteen/SpotBao"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotGang" type="Area2D" parent="Rooms/AreaCanteen" groups=["ch3_interactable"]]
+position = Vector2(410, 185)
+script = ExtResource("5_int")
+InteractId = "canteen_gang"
+PromptText = "[E] Giúp phe bạn tù (+1 Ảnh hưởng)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCanteen/SpotGang"]
+texture_filter = 1
+texture = ExtResource("14_p_gang")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCanteen/SpotGang"]
+visible = false
+offset_left = -18.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCanteen/SpotGang"]
+offset_left = -50.0
+offset_top = 16.0
+offset_right = 50.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Phe bạn tù (Lấy thìa)"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCanteen/SpotGang"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaCanteen" groups=["ch3_interactable"]]
+position = Vector2(560, 260)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaCanteen/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaCanteen/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaCanteen/Door"]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 8
+text = "Cửa ra khu khác"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaCanteen/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaYard" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaYard"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.13, 0.16, 0.15, 1)
+
+[node name="SpotWorkout" type="Area2D" parent="Rooms/AreaYard" groups=["ch3_interactable"]]
+position = Vector2(200, 185)
+script = ExtResource("5_int")
+InteractId = "yard_workout"
+PromptText = "[E] Tập xà đơn (+1 Thể lực)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaYard/SpotWorkout"]
+texture_filter = 1
+texture = ExtResource("15_p_work")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaYard/SpotWorkout"]
+visible = false
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaYard/SpotWorkout"]
+offset_left = -45.0
+offset_top = 16.0
+offset_right = 45.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Xà đơn & Tạ"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaYard/SpotWorkout"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotSocial" type="Area2D" parent="Rooms/AreaYard" groups=["ch3_interactable"]]
+position = Vector2(420, 185)
+script = ExtResource("5_int")
+InteractId = "yard_social"
+PromptText = "[E] Bắt mối sân tập (+1 Ảnh hưởng)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaYard/SpotSocial"]
+texture_filter = 1
+texture = ExtResource("16_p_yard")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaYard/SpotSocial"]
+visible = false
+offset_left = -18.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaYard/SpotSocial"]
+offset_left = -45.0
+offset_top = 16.0
+offset_right = 45.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Nhóm tù sân tập"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaYard/SpotSocial"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaYard" groups=["ch3_interactable"]]
+position = Vector2(560, 260)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaYard/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaYard/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaYard/Door"]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 8
+text = "Cửa ra khu khác"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaYard/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaLaundry" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaLaundry"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.12, 0.15, 0.18, 1)
+
+[node name="SpotWork" type="Area2D" parent="Rooms/AreaLaundry" groups=["ch3_interactable"]]
+position = Vector2(200, 185)
+script = ExtResource("5_int")
+InteractId = "laundry_work"
+PromptText = "[E] Lao động xưởng (+1 Thể lực)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaLaundry/SpotWork"]
+texture_filter = 1
+texture = ExtResource("17_p_wash")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaLaundry/SpotWork"]
+visible = false
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaLaundry/SpotWork"]
+offset_left = -50.0
+offset_top = 16.0
+offset_right = 50.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Máy giặt (Giẻ + Dây)"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaLaundry/SpotWork"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotStash" type="Area2D" parent="Rooms/AreaLaundry" groups=["ch3_interactable"]]
+position = Vector2(420, 185)
+script = ExtResource("5_int")
+InteractId = "laundry_stash"
+PromptText = "[E] Hòm giấu đồ (+1 Ngầm)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaLaundry/SpotStash"]
+texture_filter = 1
+texture = ExtResource("18_p_stash")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaLaundry/SpotStash"]
+visible = false
+offset_left = -18.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaLaundry/SpotStash"]
+offset_left = -45.0
+offset_top = 16.0
+offset_right = 45.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 8
+text = "Hòm giấu đồ bí mật"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaLaundry/SpotStash"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaLaundry" groups=["ch3_interactable"]]
+position = Vector2(560, 260)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaLaundry/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaLaundry/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaLaundry/Door"]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 8
+text = "Cửa ra khu khác"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaLaundry/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaInfirmary" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaInfirmary"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.2, 1)
+
+[node name="CoverPillar1" type="StaticBody2D" parent="Rooms/AreaInfirmary"]
+position = Vector2(230, 200)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaInfirmary/CoverPillar1"]
+texture_filter = 1
+texture = ExtResource("19_p_mcab")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaInfirmary/CoverPillar1"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Tủ nấp 1"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaInfirmary/CoverPillar1"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="CoverPillar2" type="StaticBody2D" parent="Rooms/AreaInfirmary"]
+position = Vector2(395, 225)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaInfirmary/CoverPillar2"]
+texture_filter = 1
+texture = ExtResource("20_p_mtab")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaInfirmary/CoverPillar2"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Bàn nấp 2"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaInfirmary/CoverPillar2"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="GuardPatrolLoop" parent="Rooms/AreaInfirmary" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(170, 145)
+PatrolWaypoints = PackedVector2Array(0, 0, 155, 0, 155, 115, 0, 115)
+PatrolSpeed = 58.0
+CornerPauseSeconds = 0.4
+SweepRangeDeg = 30.0
+GuardLabel = "Lính Y tế"
+
+[node name="CameraSweep" parent="Rooms/AreaInfirmary" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(465, 145)
+PatrolOffset = Vector2(0, 0)
+BaseSweepAngleDeg = 135.0
+SweepRangeDeg = 55.0
+SweepSpeed = 1.45
+GuardLabel = "Camera Y tế"
+
+[node name="SpotChems" type="Area2D" parent="Rooms/AreaInfirmary" groups=["ch3_interactable"]]
+position = Vector2(315, 290)
+script = ExtResource("5_int")
+InteractId = "infirmary_chems"
+PromptText = "[E] Lấy Hóa chất (+1 Mưu trí)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaInfirmary/SpotChems"]
+texture_filter = 1
+texture = ExtResource("21_p_chem")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaInfirmary/SpotChems"]
+visible = false
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaInfirmary/SpotChems"]
+offset_left = -40.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Tủ hóa chất"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaInfirmary/SpotChems"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotMap" type="Area2D" parent="Rooms/AreaInfirmary" groups=["ch3_interactable"]]
+position = Vector2(540, 195)
+script = ExtResource("5_int")
+InteractId = "infirmary_map"
+PromptText = "[E] Lấy Sơ đồ nhà tù (+2 Mưu trí)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaInfirmary/SpotMap"]
+texture_filter = 1
+texture = ExtResource("22_p_map")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaInfirmary/SpotMap"]
+visible = false
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaInfirmary/SpotMap"]
+offset_left = -45.0
+offset_top = 14.0
+offset_right = 45.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Sơ đồ nhà tù"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaInfirmary/SpotMap"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaInfirmary" groups=["ch3_interactable"]]
+position = Vector2(560, 275)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaInfirmary/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaInfirmary/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaInfirmary/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaSolitary" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaSolitary"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.14, 0.1, 0.12, 1)
+
+[node name="CoverPillar1" type="StaticBody2D" parent="Rooms/AreaSolitary"]
+position = Vector2(220, 215)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaSolitary/CoverPillar1"]
+texture_filter = 1
+texture = ExtResource("23_p_bar")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaSolitary/CoverPillar1"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Vách nấp 1"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaSolitary/CoverPillar1"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="CoverPillar2" type="StaticBody2D" parent="Rooms/AreaSolitary"]
+position = Vector2(390, 195)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaSolitary/CoverPillar2"]
+texture_filter = 1
+texture = ExtResource("23_p_bar")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaSolitary/CoverPillar2"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Vách nấp 2"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaSolitary/CoverPillar2"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="GuardPatrol1" parent="Rooms/AreaSolitary" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(160, 145)
+PatrolWaypoints = PackedVector2Array(0, 0, 280, 0, 280, 125, 160, 125)
+PatrolSpeed = 66.0
+CornerPauseSeconds = 0.3
+SweepRangeDeg = 40.0
+GuardLabel = "Cai ngục 1"
+
+[node name="GuardPatrol2" parent="Rooms/AreaSolitary" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(465, 275)
+PatrolWaypoints = PackedVector2Array(0, 0, 0, -120)
+PatrolSpeed = 60.0
+CornerPauseSeconds = 0.45
+BaseSweepAngleDeg = 180.0
+SweepRangeDeg = 35.0
+GuardLabel = "Cai ngục 2"
+
+[node name="SpotKeycard" type="Area2D" parent="Rooms/AreaSolitary" groups=["ch3_interactable"]]
+position = Vector2(545, 195)
+script = ExtResource("5_int")
+InteractId = "solitary_keycard"
+PromptText = "[E] Lấy Thẻ từ thông gió"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaSolitary/SpotKeycard"]
+texture_filter = 1
+texture = ExtResource("24_p_sec")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaSolitary/SpotKeycard"]
+visible = false
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaSolitary/SpotKeycard"]
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 48.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+text = "Thẻ từ thông gió"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaSolitary/SpotKeycard"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Door" type="Area2D" parent="Rooms/AreaSolitary" groups=["ch3_interactable"]]
+position = Vector2(560, 275)
+script = ExtResource("5_int")
+InteractId = "door_map"
+PromptText = "[E] Cửa khu vực (Bản đồ)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaSolitary/Door"]
+texture_filter = 1
+texture = ExtResource("13_p_door")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaSolitary/Door"]
+visible = false
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaSolitary/Door"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="AreaVents" type="Node2D" parent="Rooms"]
+visible = false
+
+[node name="BgTint" type="ColorRect" parent="Rooms/AreaVents"]
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.12, 1)
+
+[node name="CoverPillar1" type="StaticBody2D" parent="Rooms/AreaVents"]
+position = Vector2(230, 200)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaVents/CoverPillar1"]
+texture_filter = 1
+texture = ExtResource("25_p_vent")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaVents/CoverPillar1"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Ống gió 1"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaVents/CoverPillar1"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="CoverPillar2" type="StaticBody2D" parent="Rooms/AreaVents"]
+position = Vector2(390, 225)
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaVents/CoverPillar2"]
+texture_filter = 1
+texture = ExtResource("25_p_vent")
+
+[node name="Lbl" type="Label" parent="Rooms/AreaVents/CoverPillar2"]
+offset_left = -24.0
+offset_top = -7.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "Ống gió 2"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaVents/CoverPillar2"]
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Drone1" parent="Rooms/AreaVents" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(160, 145)
+PatrolWaypoints = PackedVector2Array(0, 0, 220, 0, 220, 140, 0, 140)
+PatrolSpeed = 74.0
+CornerPauseSeconds = 0.25
+SweepRangeDeg = 45.0
+GuardLabel = "Drone 1"
+
+[node name="Drone2" parent="Rooms/AreaVents" groups=["ch3_guard"] instance=ExtResource("6_gp")]
+position = Vector2(460, 275)
+PatrolWaypoints = PackedVector2Array(0, 0, 0, -130, -120, -130, 0, -130)
+PatrolSpeed = 76.0
+CornerPauseSeconds = 0.25
+BaseSweepAngleDeg = 180.0
+SweepRangeDeg = 45.0
+GuardLabel = "Drone 2"
+
+[node name="SpotEscape" type="Area2D" parent="Rooms/AreaVents" groups=["ch3_interactable"]]
+position = Vector2(545, 195)
+script = ExtResource("5_int")
+InteractId = "vents_escape_point"
+PromptText = "[E] Leo lên nóc (Tiếp tục kế hoạch)"
+
+[node name="Box" type="Sprite2D" parent="Rooms/AreaVents/SpotEscape"]
+texture_filter = 1
+texture = ExtResource("26_p_hatch")
+
+[node name="Highlight" type="ColorRect" parent="Rooms/AreaVents/SpotEscape"]
+visible = false
+offset_left = -20.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.25)
+
+[node name="Lbl" type="Label" parent="Rooms/AreaVents/SpotEscape"]
+offset_left = -52.0
+offset_top = 18.0
+offset_right = 52.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 8
+text = "Lối lên nóc TT-01"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rooms/AreaVents/SpotEscape"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 220)
+
+[node name="WaypointMarker" type="Node2D" parent="."]
+visible = false
+z_index = 15
+
+[node name="Arrow" type="Label" parent="WaypointMarker"]
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
+theme_override_font_sizes/font_size = 10
+text = "▼ MỤC TIÊU"
+horizontal_alignment = 1
+
+[node name="PrisonHud" parent="." instance=ExtResource("3_hud")]
+
+[node name="AreaMapPanel" type="PanelContainer" parent="PrisonHud"]
+visible = false
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 592.0
+offset_bottom = 324.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_map")
+
+[node name="Margin" type="MarginContainer" parent="PrisonHud/AreaMapPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="PrisonHud/AreaMapPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="PrisonHud/AreaMapPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SƠ ĐỒ NHÀ TÙ TRẤN THIÊN (TT-01) — Bấm vào phòng để di chuyển"
+horizontal_alignment = 1
+
+[node name="BlueprintCanvas" type="Control" parent="PrisonHud/AreaMapPanel/Margin/VBox"]
+custom_minimum_size = Vector2(516, 204)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnCloseMap" type="Button" parent="PrisonHud/AreaMapPanel/Margin/VBox"]
+custom_minimum_size = Vector2(100, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Đóng"
+
+[node name="TouchControls" parent="." instance=ExtResource("4_tc")]
+ShowCombatButtons = false

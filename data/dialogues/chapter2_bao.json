@@ -1,0 +1,54 @@
+{
+  "id": "chapter2_bao_intro",
+  "lines": [
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Tỉnh rồi à? Cậu đang tìm chiếc nhẫn ở đâu vậy?"
+    },
+    {
+      "speaker": "LONG (Cảnh giác, giận dữ)",
+      "text": "Ông là ai?! Tránh ra! Ai cho ông đụng vào đồ của tôi?"
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Bình tĩnh đi, chàng trai trẻ. Tôi là Bảo. Nếu tôi muốn lấy thứ gì của cậu, tôi đã chẳng cần đứng đây nói chuyện."
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Thằng bạn cùng phòng của cậu — Đại, đàn em của thằng Sĩ — đã nhìn thấy và cuỗm mất chiếc nhẫn sau khi cậu bất tỉnh."
+    },
+    {
+      "speaker": "LONG",
+      "text": "Cái gì?! Tên khốn đó... Chiếc nhẫn khắc tên Ngân! Tôi phải lấy lại nó!"
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Với cái thân gầy 60 ký và hai bàn tay trắng này à? Chưa kịp chạm vào nó cậu đã nằm bẹp xuống sàn rồi."
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Hơn nữa... cậu thực sự tin vợ chưa cưới của cậu chết vì một vụ tai nạn giao thông ngẫu nhiên sao?"
+    },
+    {
+      "speaker": "LONG (Sững người)",
+      "text": "Ông... ông vừa nói cái gì?!"
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "eventId": "reveal_ngan_truth",
+      "text": "Cô ấy là bác sĩ di truyền học. Cô ấy đã lần ra được manh mối giải oan cho cậu — và bị kẻ chủ mưu bên ngoài dàn dựng tai nạn để bịt đầu mối."
+    },
+    {
+      "speaker": "LONG",
+      "text": "Không thể nào... Kẻ chủ mưu? Là ai?!"
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Muốn biết thì phải sống sót, lấy lại chiếc nhẫn, rồi vượt khỏi cái nghĩa địa Trấn Thiên này cùng tôi."
+    },
+    {
+      "speaker": "ÔNG BẢO",
+      "text": "Nào, ngay tại đây tôi sẽ chỉ cậu cách hạ một thằng to béo hơn mình gấp rưỡi — không phải bằng cơ bắp, mà bằng cái đầu và đôi chân."
+    }
+  ]
+}

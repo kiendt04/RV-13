@@ -1,0 +1,46 @@
+{
+  "id": "phase1_test",
+  "lines": [
+    {
+      "speaker": "ĐIỀU TRA VIÊN (Thử nghiệm)",
+      "text": "Đây là hệ thống hộp thoại mới của Mẫu Vật Số 13. Chữ chạy mượt và hỗ trợ dấu tiếng Việt đầy đủ.",
+      "choices": []
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN (Thử nghiệm)",
+      "text": "Bạn thử chọn một trong ba phản hồi dưới đây xem hệ thống lựa chọn hoạt động thế nào:",
+      "choices": [
+        {
+          "choiceId": 1,
+          "text": "Tôi hiểu rồi, hãy kiểm tra bước tiếp theo.",
+          "followUpLines": [
+            {
+              "speaker": "ĐIỀU TRA VIÊN (Thử nghiệm)",
+              "text": "Tốt. Hãy thử đi lại bằng WASD và bấm [E] vào bàn hồ sơ màu xanh để test InspectOverlay."
+            }
+          ]
+        },
+        {
+          "choiceId": 2,
+          "text": "Tôi muốn thử lưu game ngay lúc này.",
+          "followUpLines": [
+            {
+              "speaker": "HỆ THỐNG",
+              "text": "Bạn có thể lại gần điểm Save màu vàng và bấm [E] để ghi dữ liệu xuống user://save.json."
+            }
+          ]
+        },
+        {
+          "choiceId": 3,
+          "text": "(Im lặng gật đầu)",
+          "followUpLines": [
+            {
+              "speaker": "LONG",
+              "text": "..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

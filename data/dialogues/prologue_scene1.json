@@ -1,0 +1,81 @@
+{
+  "id": "prologue_scene1_interrogation",
+  "lines": [
+    {
+      "speaker": "BÁC SĨ ĐIỀU TRỊ",
+      "text": "Anh ta tỉnh rồi."
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "eventId": "show_profile_3d",
+      "text": "Đỗ Hoàng Long. 30 tuổi. Trưởng nhóm nghiên cứu dự án NTK-2706. Anh có biết mình đang ở đâu không?",
+      "choices": [
+        {
+          "choiceId": 1,
+          "text": "Đây là... bệnh viện? Đồng nghiệp của tôi đâu?",
+          "followUpLines": [
+            {
+              "speaker": "ĐIỀU TRA VIÊN",
+              "text": "Đồng nghiệp của anh... Hầu hết họ không qua khỏi sau vụ phát tán ở phòng thí nghiệm của anh."
+            },
+            {
+              "speaker": "ĐIỀU TRA VIÊN",
+              "text": "Và theo kết luận điều tra, người gây ra vụ đó — là anh."
+            }
+          ]
+        },
+        {
+          "choiceId": 2,
+          "text": "Tại sao tôi bị còng? Tháo ra!",
+          "followUpLines": [
+            {
+              "speaker": "ĐIỀU TRA VIÊN",
+              "text": "Còng là thủ tục bắt buộc với nghi phạm gây ra thảm họa phòng thí nghiệm."
+            },
+            {
+              "speaker": "ĐIỀU TRA VIÊN",
+              "text": "Đồng nghiệp của anh hầu hết đã tử vong. Và mọi chứng cứ đều chỉ thẳng vào anh."
+            }
+          ]
+        },
+        {
+          "choiceId": 3,
+          "text": "(Im lặng, nhìn quanh phòng)",
+          "followUpLines": [
+            {
+              "speaker": "ĐIỀU TRA VIÊN",
+              "text": "Không nói gì sao? Dù sao kết quả cũng đã rõ ràng: hầu hết đồng nghiệp của anh không qua khỏi sau vụ phát tán NTK-2706, và người gây ra là anh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "eventId": "show_cctv",
+      "text": "(Bật đoạn ghi hình mờ từ camera an ninh: phòng thí nghiệm khói mù, báo động đỏ — Long loạng choạng đi giữa phòng, tay vịn vào bàn điều khiển)"
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "eventId": "show_cctv_lost",
+      "text": "Camera ghi lại anh vào khu vực lưu mẫu lúc 2 giờ 14 phút sáng, trong trạng thái không tỉnh táo. Nhật ký truy cập chỉ có mã của anh. 47 giây ghi hình bị mất ở đúng thời điểm hệ thống niêm phong bị vô hiệu hóa."
+    },
+    {
+      "speaker": "LONG",
+      "text": "Không... Tôi không nhớ gì cả. Tôi chỉ nhớ mình nhận được cảnh báo bất thường từ hệ thống... rồi... rồi tôi đến phòng thí nghiệm..."
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "text": "\"Cảnh báo bất thường\" — do hệ thống của anh tự gửi cho chính anh à? Thú vị đấy."
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "eventId": "hide_projector",
+      "text": "Xét nghiệm máu cho thấy trong người anh có chất kích thích thần kinh vào đêm đó. Ngoài ra anh không cần lo về hậu quả lan rộng nữa — toàn bộ các mẫu virus đã bị tiêu hủy sau khi niêm phong hiện trường."
+    },
+    {
+      "speaker": "ĐIỀU TRA VIÊN",
+      "text": "Tòa sẽ rất quan tâm đến chi tiết này. Trước khi chúng tôi tiếp tục ghi lời khai, hãy tự nhìn lại tình cảnh của anh đi."
+    }
+  ]
+}
