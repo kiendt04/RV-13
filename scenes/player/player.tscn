@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/PlayerController.cs" id="1_pc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_prison.png" id="2_lp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 24.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_pc")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+position = Vector2(0, -21)
+texture = ExtResource("2_lp")
+hframes = 3
+vframes = 4
+frame = 1
+
+[node name="NameTag" type="Label" parent="Visual"]
+offset_left = -24.0
+offset_top = -54.0
+offset_right = 24.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 8
+text = "Long"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -70.0
+offset_top = -68.0
+offset_right = 70.0
+offset_bottom = -54.0
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 9
+text = "[E] Kiểm tra"
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

@@ -1,0 +1,199 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter1/Chapter1Abyss.cs" id="1_c1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_prison_yard.png" id="2_yard"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_prison_cell.png" id="3_cell"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dai_sheet.png" id="4_dai"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_prison.png" id="5_long"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guard_sheet.png" id="6_guard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/letter_envelope.png" id="7_letter"]
+
+[node name="Chapter1Abyss" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c1")
+
+[node name="SlideMonth1" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Bg" type="TextureRect" parent="SlideMonth1"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_yard")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dai" type="Sprite2D" parent="SlideMonth1"]
+texture_filter = 1
+position = Vector2(266, 200)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("4_dai")
+hframes = 4
+vframes = 1
+frame = 3
+
+[node name="Long" type="Sprite2D" parent="SlideMonth1"]
+texture_filter = 1
+position = Vector2(342, 204)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("5_long")
+hframes = 3
+vframes = 4
+frame = 7
+
+[node name="Caption" type="Label" parent="SlideMonth1"]
+offset_left = 80.0
+offset_top = 240.0
+offset_right = 560.0
+offset_bottom = 262.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "[Tháng 1 — Long liên tục bị Đại và băng nhóm trong tù bắt nạt]"
+horizontal_alignment = 1
+
+[node name="SlideMonth2" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Bg" type="TextureRect" parent="SlideMonth2"]
+modulate = Color(0.68, 0.72, 0.78, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_cell")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LongHunched" type="Sprite2D" parent="SlideMonth2"]
+texture_filter = 1
+position = Vector2(320, 204)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("5_long")
+hframes = 3
+vframes = 4
+frame = 1
+
+[node name="Caption" type="Label" parent="SlideMonth2"]
+offset_left = 80.0
+offset_top = 240.0
+offset_right = 560.0
+offset_bottom = 264.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "[Tháng 2 — Giày vò và sỉ nhục kéo dài khiến Long dần kiệt quệ]"
+horizontal_alignment = 1
+
+[node name="SlideMonth3" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Bg" type="TextureRect" parent="SlideMonth3"]
+modulate = Color(0.75, 0.78, 0.84, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_cell")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Guard" type="Sprite2D" parent="SlideMonth3"]
+texture_filter = 1
+position = Vector2(252, 200)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_guard")
+hframes = 4
+vframes = 1
+frame = 3
+
+[node name="Letter" type="Sprite2D" parent="SlideMonth3"]
+texture_filter = 1
+position = Vector2(314, 194)
+texture = ExtResource("7_letter")
+
+[node name="Long" type="Sprite2D" parent="SlideMonth3"]
+texture_filter = 1
+position = Vector2(376, 202)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("5_long")
+hframes = 3
+vframes = 4
+frame = 7
+
+[node name="Caption" type="Label" parent="SlideMonth3"]
+offset_left = 80.0
+offset_top = 240.0
+offset_right = 560.0
+offset_bottom = 264.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "[Tháng 3 — Tin dữ từ bên ngoài gửi vào phòng giam]"
+horizontal_alignment = 1
+
+[node name="SlideDespair" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Bg" type="TextureRect" parent="SlideDespair"]
+modulate = Color(0.28, 0.3, 0.36, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_cell")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="SlideDespair"]
+offset_left = 100.0
+offset_top = 150.0
+offset_right = 540.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.92, 0.48, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "[Tuyệt vọng cực độ — Long tìm cách tự sát nhưng không thành...]"
+horizontal_alignment = 1
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TimeLabel" type="Label" parent="HudLayer"]
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 500.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.84, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 10
+text = "CHƯƠNG 1 — BA THÁNG Ở ĐÁY VỰC"

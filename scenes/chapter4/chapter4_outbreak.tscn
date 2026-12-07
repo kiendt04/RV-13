@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter4/Chapter4Outbreak.cs" id="1_c4o"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_chapter4_outbreak.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/long_prison.png" id="3_long"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bao_sheet.png" id="4_bao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="5_glow"]
+
+[node name="Chapter4Outbreak" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c4o")
+
+[node name="Bg" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmergencyGlow" type="PointLight2D" parent="."]
+position = Vector2(320, 120)
+color = Color(1, 0.25, 0.22, 1)
+energy = 0.72
+texture = ExtResource("5_glow")
+texture_scale = 3.2
+
+[node name="SecurityScreen" type="Control" parent="."]
+offset_left = 132.0
+offset_top = 40.0
+offset_right = 508.0
+offset_bottom = 188.0
+mouse_filter = 2
+
+[node name="NewsHeader" type="Label" parent="SecurityScreen"]
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 366.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "⚠ KHẨN CẤP TOÀN CẦU — 10 QUỐC GIA BÙNG DỊCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Long" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(276, 224)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_long")
+hframes = 3
+vframes = 4
+frame = 4
+
+[node name="Bao" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(358, 222)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_bao")
+hframes = 3
+vframes = 4
+frame = 4
+
+[node name="AlarmTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.92, 0.12, 0.12, 0.15)

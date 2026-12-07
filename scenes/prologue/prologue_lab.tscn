@@ -1,0 +1,215 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/prologue/PrologueLab.cs" id="1_pl"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/systems/Interactable.cs" id="3_int"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="4_tc"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_lab_2210.png" id="5_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/quan_back.png" id="6_quan"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="7_glow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(640, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(26, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spot"]
+size = Vector2(96, 40)
+
+[node name="PrologueLab" type="Node2D"]
+script = ExtResource("1_pl")
+
+[node name="LabVisuals" type="Node2D" parent="."]
+
+[node name="Bg" type="TextureRect" parent="LabVisuals"]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("5_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WarmLabGlow" type="PointLight2D" parent="LabVisuals"]
+position = Vector2(320, 140)
+color = Color(1, 0.85, 0.58, 1)
+energy = 0.58
+texture = ExtResource("7_glow")
+texture_scale = 3.2
+
+[node name="TrayCyanGlow" type="PointLight2D" parent="LabVisuals"]
+position = Vector2(502, 160)
+color = Color(0.22, 0.9, 0.95, 1)
+energy = 0.7
+texture = ExtResource("7_glow")
+texture_scale = 1.6
+
+[node name="RatTable" type="Node2D" parent="LabVisuals"]
+position = Vector2(131, 224)
+
+[node name="Label" type="Label" parent="LabVisuals/RatTable"]
+offset_left = -52.0
+offset_top = 2.0
+offset_right = 52.0
+offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Lồng chuột 7-12"
+horizontal_alignment = 1
+
+[node name="DeskTable" type="Node2D" parent="LabVisuals"]
+position = Vector2(320, 224)
+
+[node name="Label" type="Label" parent="LabVisuals/DeskTable"]
+offset_left = -56.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Hồ sơ vật chủ 2207"
+horizontal_alignment = 1
+
+[node name="TrayStation" type="Node2D" parent="LabVisuals"]
+position = Vector2(512, 224)
+
+[node name="Label" type="Label" parent="LabVisuals/TrayStation"]
+offset_left = -56.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Khay mẫu (13 ô)"
+horizontal_alignment = 1
+
+[node name="QuanNPC" type="Node2D" parent="LabVisuals"]
+position = Vector2(596, 272)
+
+[node name="Sprite" type="Sprite2D" parent="LabVisuals/QuanNPC"]
+texture_filter = 1
+position = Vector2(0, -21)
+texture = ExtResource("6_quan")
+
+[node name="Tag" type="Label" parent="LabVisuals/QuanNPC"]
+offset_left = -36.0
+offset_top = -54.0
+offset_right = 36.0
+offset_bottom = -42.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Quân (Quay lưng)"
+horizontal_alignment = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 210)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 348)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(13, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 180)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="SpotRats" type="Area2D" parent="."]
+position = Vector2(131, 214)
+script = ExtResource("3_int")
+InteractId = "rats"
+PromptText = "[E] Kiểm tra lồng chuột"
+
+[node name="Highlight" type="ColorRect" parent="SpotRats"]
+visible = false
+offset_left = -66.0
+offset_top = -114.0
+offset_right = 66.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.45, 0.22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotRats"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotAstronaut" type="Area2D" parent="."]
+position = Vector2(320, 214)
+script = ExtResource("3_int")
+InteractId = "astronaut"
+PromptText = "[E] Đọc hồ sơ 2207"
+
+[node name="Highlight" type="ColorRect" parent="SpotAstronaut"]
+visible = false
+offset_left = -76.0
+offset_top = -112.0
+offset_right = 76.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.45, 0.22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotAstronaut"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="SpotTray" type="Area2D" parent="."]
+position = Vector2(512, 214)
+script = ExtResource("3_int")
+InteractId = "tray"
+PromptText = "[E] Đếm khay mẫu NTK-2706"
+
+[node name="Highlight" type="ColorRect" parent="SpotTray"]
+visible = false
+offset_left = -74.0
+offset_top = -116.0
+offset_right = 74.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.45, 0.22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotTray"]
+shape = SubResource("RectangleShape2D_spot")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 276)
+UseLabCoat = true
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopHudBg" type="ColorRect" parent="HudLayer"]
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.08, 0.06, 0.04, 0.72)
+
+[node name="InstructionLabel" type="Label" parent="HudLayer"]
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 576.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.98, 0.92, 0.78, 1)
+theme_override_font_sizes/font_size = 10
+text = "HỒI TƯỞNG PHÒNG LAB..."
+vertical_alignment = 1
+
+[node name="AlarmFlash" type="ColorRect" parent="HudLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9, 0.1, 0.1, 1)
+
+[node name="TouchControls" parent="." instance=ExtResource("4_tc")]
+ShowCombatButtons = false
